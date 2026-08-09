@@ -1,0 +1,23 @@
+# Local .terraform directories and files
+**/.terraform/*
+.terraform*
+
+#checkov
+.external_modules
+
+#ansible
+*.cfg
+
+!haproxy.cfg
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# own secret vars store.
+personal.auto.tfvars
+security.auto.tfvars
+
+atlantis-key.json
+
+secret.yaml
