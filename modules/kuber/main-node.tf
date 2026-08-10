@@ -44,6 +44,10 @@ resource "yandex_kubernetes_node_group" "k8s_node_group_a" {
       zone = var.subnet_public_a_zone
     }
   }
+
+  workload_identity_federation {
+    enabled = true
+  }
 }
 
 resource "yandex_kubernetes_node_group" "k8s_node_group_b" {
@@ -92,6 +96,10 @@ resource "yandex_kubernetes_node_group" "k8s_node_group_b" {
       zone = var.subnet_public_b_zone
     }
   }
+
+  workload_identity_federation {
+    enabled = true
+  }
 }
 
 resource "yandex_kubernetes_node_group" "k8s_node_group_d" {
@@ -139,5 +147,9 @@ resource "yandex_kubernetes_node_group" "k8s_node_group_d" {
     location {
       zone = var.subnet_public_d_zone
     }
+  }
+
+  workload_identity_federation {
+    enabled = true
   }
 }
