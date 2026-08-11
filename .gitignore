@@ -21,3 +21,6 @@ security.auto.tfvars
 atlantis-key.json
 
 secret.yaml
+
+secret*
+*secret*

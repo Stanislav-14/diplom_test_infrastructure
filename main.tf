@@ -65,3 +65,22 @@ data "yandex_iam_service_account" "k8s_worker_sa" {
   folder_id = var.folder_id
   name = var.sa_worker_name
 }
+
+
+module "gitlab" {
+  source = "./modules/gitlab"
+  gitlab_image_family = var.gitlab_image_family
+  gitlab_name = var.gitlab_name
+  vm_gitlab_platform_id = var.vm_gitlab_platform_id
+  preemptible = var.preemptible
+  cores = var.cores
+  core_fraction = var.core_fraction
+  memory = var.memory
+  type_disk = var.type_disk
+  size_disk = var.size_disk
+  nat_public_ip = var.nat_public_ip
+  username = var.username
+  public_key = local.ssh_key
+  subnet_public_a_id       = module.VPC.subnet_public_a_id
+  subnet_public_a_zone     = module.VPC.subnet_public_a_zone
+}
