@@ -2,7 +2,6 @@ terraform {
   required_providers {
     yandex = {
       source = "yandex-cloud/yandex"
-      registry_host = "registry.yandexcloud.net"
     }
   }
   required_version = ">= 1.12, < 1.15"
