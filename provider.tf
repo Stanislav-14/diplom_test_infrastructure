@@ -4,7 +4,8 @@ terraform {
       source = "yandex-cloud/yandex"
     }
   }
-  required_version = ">= 1.12, < 1.15"
+  #required_version = ">= 1.12, < 1.15"
+  required_version = "= 1.14.7"
 
   # подключение удаленного s3 bucket с tfstate
   backend "s3" {
