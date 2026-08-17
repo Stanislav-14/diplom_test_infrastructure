@@ -3,5 +3,5 @@ locals {
 }
 
 locals {
-  test = atlantis12
+  test = "atlantis12"
 }
