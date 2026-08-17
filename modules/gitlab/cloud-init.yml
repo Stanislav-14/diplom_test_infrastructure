@@ -8,5 +8,57 @@ users:
       - ${public_key}
 
 package_update: true
-package_upgrade: true
+package_upgrade: false
 
+packages:
+  - curl
+  - ca-certificates
+  - gnupg
+  - apt-transport-https
+
+# runcmd:
+#   # =========================
+#   # Gitlab
+#   # =========================
+#   - [sudo, bash, -c, 'curl --location "https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh" -o /tmp/get-gitlab.sh']
+#   - [sudo, bash, /tmp/get-gitlab.sh]
+#   - [sudo, apt, update]
+#   - [sudo, apt, install, gitlab-ce, -y]
+#   - [rm, -f, /tmp/get-gitlab.sh]
+
+#   # =========================
+#   # Docker
+#   # =========================
+#   - [sudo, bash, -c, 'curl -fsSL https://get.docker.com -o /tmp/get-docker.sh']
+#   - [sudo, bash, /tmp/get-docker.sh]
+#   - [sudo, systemctl, enable, --now, docker]
+#   - [rm, -f, /tmp/get-docker.sh]
+#   - [sudo, usermod, -aG, docker, stas]
+
+#   # =========================
+#   # GitLab Runner
+#   # =========================
+#   - [bash, -c, 'curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" -o /tmp/gitlab-runner-install.sh']
+#   - [sudo, sh, /tmp/gitlab-runner-install.sh]
+#   - [sudo, rm, -f, /tmp/gitlab-runner-install.sh]
+#   - [sudo, apt, update]
+#   - [sudo, apt, install, -y, gitlab-runner]
+#   - [sudo, usermod, -aG, docker, gitlab-runner]
+#   - [sudo, systemctl, enable, --now, gitlab-runner]
+
+#   # =========================
+#   # kubectl
+#   # =========================
+#   - [sudo, mkdir, -p, /etc/apt/keyrings]
+#   - [bash, -c, 'curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg']
+#   - [sudo, bash, -c, 'echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /" > /etc/apt/sources.list.d/kubernetes.list']
+#   - [sudo, apt, update]
+#   - [sudo, apt, install, -y, kubectl]
+
+#   # =========================
+#   # Yandex Cloud CLI
+#   # =========================
+#   - |
+#       curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh \
+#         | bash -s -- -i /usr/local/yandex-cloud -n
+#       ln -sf /usr/local/yandex-cloud/bin/yc /usr/local/bin/yc

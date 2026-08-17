@@ -1,7 +1,7 @@
 variable "gitlab_image_family" {
   type = string
   description = "Семейство ОС для gitlab"
-  default = "gitlab"
+  default = "ubuntu-2404-lts-oslogin"
 }
 
 variable "gitlab_name" {

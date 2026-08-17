@@ -39,3 +39,11 @@ resource "yandex_compute_instance" "gitlab" {
     serial-port-enable = 1
   }
 }
+
+resource "local_file" "inventory" {
+  filename = "/home/stas/homeworks_metology/diplom_work_devops_itog/ansible/hosts.ini"
+  content = <<-XYZ
+    [gitlab]
+    ${yandex_compute_instance.gitlab.network_interface.0.nat_ip_address}
+    XYZ
+}
